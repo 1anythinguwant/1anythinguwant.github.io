@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя страница</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --card:#181818; --text:#ffffff; --muted:#a0a0a0;
+    --accent:#ffffff; --accent2:#e0e0e0; --border:#2e2e2e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"PT Sans", Arial, sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; align-items:center;
+    padding:48px 20px 40px; position:relative; overflow-x:hidden;
+  }
+  /* мягкие цветные пятна на фоне */
+  .glow{position:fixed; border-radius:50%; filter:blur(90px); opacity:.28; z-index:0; pointer-events:none;}
+  .glow1{width:340px;height:340px; background:#3a3a3a; top:-90px; left:-110px;}
+  .glow2{width:300px;height:300px; background:#2a2a2a; bottom:-80px; right:-100px;}
+
+  .card{width:100%; max-width:420px; position:relative; z-index:1;}
+
+  .head{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; margin-bottom:28px;}
+  .avatar{
+    width:104px; height:104px; border-radius:50%;
+    background:linear-gradient(135deg,#2a2a2a,#454545);
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--border);
+    box-shadow:0 0 0 5px rgba(255,255,255,.05), 0 10px 30px rgba(0,0,0,.5);
+  }
+  .avatar svg{width:52px;height:52px; opacity:.9;}
+  h1{font-size:26px; letter-spacing:.3px;}
+  .bio{color:var(--muted); font-size:15.5px; line-height:1.5; max-width:34ch;}
+
+  .links{display:flex; flex-direction:column; gap:12px;}
+  a.link{
+    display:flex; align-items:center; gap:14px;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:15px 18px; text-decoration:none; color:var(--text); font-size:16px;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  a.link:hover{transform:translateY(-2px); border-color:var(--accent2); background:#1b2230;}
+  a.link:active{transform:translateY(0);}
+  a.link:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .ico{width:26px; height:26px; flex:none; color:var(--accent2);}
+  .ico .rkr{fill:var(--card);}
+  a.link:hover .ico .rkr{fill:#1b2230;}
+  a.link span{flex:1;}
+  .arr{color:var(--muted); font-size:18px; transition:transform .18s ease;}
+  a.link:hover .arr{transform:translateX(3px); color:var(--accent);}
+
+  /* мягкое появление блоков при прокрутке */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.on{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    a.link, .arr{transition:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <main class="card">
+    <div class="head reveal">
+      <!-- Круглая картинка-заглушка: потом можно вставить своё фото -->
+      <img class="avatar" src="avatar.jpg" alt="аватарка">
+
+      <!-- ↓↓↓ СВОИ ДАННЫЕ: имя и описание ↓↓↓ -->
+      <h1>anythinguwant</h1>
+    </div>
+
+    <nav class="links">
+      <!-- Чтобы кнопка заработала, замени href="#" на свою ссылку,
+           например: href="https://discord.com/users/..." -->
+
+      <a class="link reveal" href="https://discord.com/users/883661408477278220" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.6 5.9A16.4 16.4 0 0 0 15.5 4.7l-.2.4a15 15 0 0 1 3.6 1.7 12.5 12.5 0 0 0-13.8 0 15 15 0 0 1 3.6-1.7l-.2-.4A16.4 16.4 0 0 0 4.4 5.9C2 9.5 1.4 13 1.7 16.5a16.6 16.6 0 0 0 5 2.5l.4-.6a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 10.4 0l.4.3a10.7 10.7 0 0 1-1.7.8l.4.6a16.6 16.6 0 0 0 5-2.5c.4-4-.7-7.5-2.7-10.6ZM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
+        </svg>
+        <span>Discord</span><span class="arr">&rarr;</span>
+      </a>
+
+      <a class="link reveal" href="https://www.roblox.com/users/3328534717/profile" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <!-- оригинальный знак Roblox: наклонный квадрат с квадратным вырезом -->
+          <path d="M2 17.88 17.88 22 22 6.12 6.12 2Zm8.86-7.81 3.07.79-.79 3.07-3.07-.79Z"/>
+        </svg>
+        <span>Roblox</span><span class="arr">&rarr;</span>
+      </a>
+
+      <a class="link reveal" href="https://www.rokori.com/users/341630/profile" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <!-- знак RoKori: такой же наклонный квадрат, но с буквой R в центре -->
+          <path d="M2 17.88 17.88 22 22 6.12 6.12 2Z"/>
+          <path class="rkr" fill-rule="evenodd" d="M9 7.4h5.4l1.8 1.8v3.2h-2.6l2.6 4.2h-2.9l-2.1-3.7H11v3.7H9Zm2 1.8v1.4h3.1V9.2Z"/>
+        </svg>
+        <span>Rokori</span><span class="arr">&rarr;</span>
+      </a>
+
+      
+
+      <a class="link reveal" href="https://t.me/sson6f0rmyd34th" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.9 4.6 18.9 19a1.3 1.3 0 0 1-2 .9l-4.5-3.3-2.2 2.1a.9.9 0 0 1-1.5-.4L7.5 13 2.9 11.4a.9.9 0 0 1 0-1.7l17.6-6.6a.9.9 0 0 1 1.4 1.5ZM8.7 12.7l.7 3 1.2-1.5 6-8.9-7.9 7.4Z"/>
+        </svg>
+        <span>Telegram</span><span class="arr">&rarr;</span>
+      </a>
+    </nav>  </main>
+
+<script>
+  // плавное появление блоков, когда они попадают на экран
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i * 70) + 'ms'; io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('on'); });
+  }
+</script>
+</body>
+</html>
